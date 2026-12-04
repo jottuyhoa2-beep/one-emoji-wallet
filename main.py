@@ -14,6 +14,9 @@ LINE = "\U0001fae0"
 
 
 def main() -> None:
+    # The brief demands exactly one emoji and nothing else: check before
+    # writing so a bad line fails loudly here instead of after submission.
+    assert len(LINE) == 1 and not LINE.isspace(), "entry must be exactly one emoji"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
